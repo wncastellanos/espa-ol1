@@ -1,4 +1,3 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -81,6 +80,13 @@
   .fb{margin-top:8px;font-size:.95rem}
   .fb em{font-style:normal;background:#fff;padding:1px 6px;border-radius:6px;border:1px solid var(--line)}
   .result{font-size:1.15rem;font-weight:700;margin-left:6px}
+  .vcard .pl{color:var(--muted);font-size:.92rem;font-weight:600;margin-top:2px}
+  .psent{font-size:1.45rem;font-weight:700;margin:16px 0 4px}
+  .psent .blank{display:inline-block;min-width:150px;border-bottom:3px solid var(--accent);text-align:center;color:var(--brand)}
+  .psent small{display:block;font-size:.95rem;font-weight:400;color:var(--muted);margin-top:4px}
+  .choices{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:14px}
+  .choices .tile{margin:0;text-align:center;font-weight:600}
+  .tile.no{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
 
   @media (max-width:640px){
     body{font-size:16px}
@@ -100,7 +106,8 @@
     <nav role="tablist">
       <button role="tab" aria-selected="true" data-tab="vocab"><span class="n">1</span>Vocabulario</button>
       <button role="tab" aria-selected="false" data-tab="match"><span class="n">2</span>Emparejar</button>
-      <button role="tab" aria-selected="false" data-tab="read"><span class="n">3</span>Lectura</button>
+      <button role="tab" aria-selected="false" data-tab="plural"><span class="n">3</span>Plurales</button>
+      <button role="tab" aria-selected="false" data-tab="read"><span class="n">4</span>Lectura</button>
     </nav>
   </div>
 </header>
@@ -113,13 +120,17 @@
 
     <div class="box tip">
       <b>Recuerda:</b> adjectives match the person they describe.
+      <div style="overflow-x:auto">
       <table class="agree">
-        <tr><th>Ending</th><th>Boy (masculino)</th><th>Girl (femenino)</th></tr>
-        <tr><td>-o → -a</td><td>Mateo es atlétic<b>o</b>.</td><td>Lucía es atlétic<b>a</b>.</td></tr>
-        <tr><td>-e stays the same</td><td>Él es inteligent<b>e</b>.</td><td>Ella es inteligent<b>e</b>.</td></tr>
-        <tr><td>-ble stays the same</td><td>Él es sociabl<b>e</b>.</td><td>Ella es sociabl<b>e</b>.</td></tr>
-        <tr><td>-or → add -a</td><td>Él es trabajad<b>or</b>.</td><td>Ella es trabajad<b>ora</b>.</td></tr>
+        <tr><th>Ending</th><th>él</th><th>ella</th><th>ellos</th><th>ellas</th></tr>
+        <tr><td>-o / -a</td><td>atlétic<b>o</b></td><td>atlétic<b>a</b></td><td>atlétic<b>os</b></td><td>atlétic<b>as</b></td></tr>
+        <tr><td>-e</td><td>inteligent<b>e</b></td><td>inteligent<b>e</b></td><td>inteligente<b>s</b></td><td>inteligente<b>s</b></td></tr>
+        <tr><td>-or</td><td>trabajad<b>or</b></td><td>trabajad<b>ora</b></td><td>trabajador<b>es</b></td><td>trabajador<b>as</b></td></tr>
       </table>
+      </div>
+      <p style="margin:12px 0 0"><b>Plural:</b> if the word ends in a vowel, add <b>-s</b>. If it ends in a consonant, add <b>-es</b>.<br>
+      <i>Ellos son atléticos. · Ustedes son trabajadores. · Nosotras somos sociables.</i><br>
+      A group with at least one boy uses the masculine form: <i>Mateo y Lucía son simpátic<b>os</b>.</i></p>
     </div>
 
     <div class="toolbar">
@@ -152,19 +163,40 @@
     </div>
   </section>
 
-  <!-- ===== 3. READING ===== -->
+  <!-- ===== 3. PLURALS ===== -->
+  <section id="plural" hidden>
+    <h2>3. Singular y plural</h2>
+    <p class="lead">Choose the form of the adjective that matches the subject. Ask yourself: one person or more than one? Boys, girls, or a mix?</p>
+    <div class="box">
+      <div class="score">
+        <span>Pregunta <b id="pNum">1</b> de 10</span>
+        <span>Correctas: <b id="pScore">0</b></span>
+      </div>
+      <p class="psent" id="pSent"></p>
+      <div class="choices" id="pChoices"></div>
+      <div class="fb" id="pFb"></div>
+      <div class="toolbar"><button class="btn" id="pNext" hidden>Siguiente</button></div>
+    </div>
+    <div class="box win" id="pWin" hidden>
+      <strong>¡Muy bien!</strong>
+      <p id="pWinMsg" style="margin:4px 0 12px"></p>
+      <button class="btn" id="pAgain">Nueva práctica</button>
+    </div>
+  </section>
+
+  <!-- ===== 4. READING ===== -->
   <section id="read" hidden>
-    <h2>3. Lectura</h2>
+    <h2>4. Lectura</h2>
     <p class="lead">Read about Sofía and Andrés. Then choose ONE answer for each question. You can go back to the reading as many times as you need.</p>
 
     <div class="people">
       <div class="box person">
         <h3><span class="avatar" style="background:var(--butter);color:var(--brand)">S</span>Sofía</h3>
-        <p>¡Hola! Me llamo Sofía. Tengo catorce años. Soy de Puerto Rico, pero vivo en Baton Rouge con mi familia. Soy muy atlética y sociable. Me gusta jugar al fútbol y nadar. También soy un poco desorganizada. No me gusta leer, pero me gusta la clase de arte. Los viernes voy al cine con mi hermano Diego. Él es cómico y simpático. Hoy tengo mucha tarea y tengo que estudiar.</p>
+        <p>¡Hola! Me llamo Sofía. Tengo catorce años. Soy de Puerto Rico, pero vivo en Baton Rouge con mi familia. Soy muy atlética y sociable. Me gusta jugar al fútbol y nadar. También soy un poco desorganizada. No me gusta leer, pero me gusta la clase de arte. Los viernes voy al cine con mi hermano Diego. Él es cómico y simpático. Mis amigas del equipo de fútbol son muy divertidas. Hoy tengo mucha tarea y tengo que estudiar.</p>
       </div>
       <div class="box person">
         <h3><span class="avatar" style="background:var(--brand)">A</span>Andrés</h3>
-        <p>Me llamo Andrés y tengo trece años. Soy de México, pero ahora vivo en Houston. Soy serio, estudioso y muy organizado. Me gusta leer y tocar la guitarra. No me gusta practicar deportes. Los domingos voy a la iglesia con mi abuela. Ella es seria, pero es muy divertida. Hoy tengo sueño y tengo que descansar.</p>
+        <p>Me llamo Andrés y tengo trece años. Soy de México, pero ahora vivo en Houston. Soy serio, estudioso y muy organizado. Me gusta leer y tocar la guitarra. No me gusta practicar deportes. Mis padres son trabajadores y simpáticos. Los domingos voy a la iglesia con mi abuela. Ella es seria, pero es muy divertida. Hoy tengo sueño y tengo que descansar.</p>
       </div>
     </div>
 
@@ -216,6 +248,8 @@ const QUESTIONS = [
   {q:"Which activity does Andrés like but Sofía dislikes?", o:["Reading","Swimming","Art class","Going to the movies"], a:0, why:"Andrés: “Me gusta leer.” Sofía: “No me gusta leer.”"},
   {q:"Who is Diego, and what is he like?", o:["Andrés’s brother; he is serious","Sofía’s brother; he is funny and nice","Sofía’s friend; she is shy","Andrés’s cousin; he is athletic"], a:1, why:"“…con mi hermano Diego. Él es cómico y simpático.”"},
   {q:"How does Andrés describe his grandmother?", o:["Lazy and funny","Athletic and sociable","Serious, but very fun","Shy and creative"], a:2, why:"“Ella es seria, pero es muy divertida.”"},
+  {q:"How does Andrés describe his parents?", o:["Lazy and funny","Serious and shy","Hardworking and nice","Athletic and creative"], a:2, why:"“Mis padres son trabajadores y simpáticos.”"},
+  {q:"How does Sofía describe her friends from the soccer team?", o:["Very fun","A little shy","Very serious","Disorganized"], a:0, why:"“Mis amigas del equipo de fútbol son muy divertidas.”"},
   {q:"What does Sofía have to do today?", o:["Rest","Go to the movies","Play soccer","Study"], a:3, why:"“Hoy tengo mucha tarea y tengo que estudiar.”"}
 ];
 
@@ -246,15 +280,22 @@ const label=w=>{
   if(w.f===w.m+"a")return w.m+"(a)";
   return w.m+" / "+w.f;
 };
-function card(w){
-  const spoken=(w.f&&w.f!==w.m)?w.m+". "+w.f:w.m;
-  const forms=(w.f&&w.f!==w.m)?`${w.m} <span style="color:var(--muted);font-weight:400">/</span> ${w.f}`:w.m;
-  return `<div class="vcard"><div><div class="es">${forms}</div><div class="en">${w.en}</div></div>
+const plural=x=>/[aeiouáéíóú]$/.test(x)?x+"s":x+"es";
+// g: "m"/"f", n: "s"/"pl"
+function form(w,g,n){const base=g==="f"?(w.f||w.m):w.m;return n==="pl"?plural(base):base;}
+function allForms(w){return [...new Set([form(w,"m","s"),form(w,"f","s"),form(w,"m","pl"),form(w,"f","pl")])];}
+const slash=a=>a.join(' <span style="color:var(--muted);font-weight:400">/</span> ');
+function card(w,withPl){
+  const sg=[...new Set([w.m,w.f||w.m])];
+  const pl=withPl?[...new Set([form(w,"m","pl"),form(w,"f","pl")])]:[];
+  const spoken=[...sg,...pl].join(". ");
+  return `<div class="vcard"><div><div class="es">${slash(sg)}</div>${withPl?`<div class="pl">${slash(pl)}</div>`:""}<div class="en">${w.en}</div></div>
     <button class="say" aria-label="Escuchar ${w.m}" data-say="${spoken}">${ICON}</button></div>`;
 }
 document.getElementById("vocabLists").innerHTML=
-  `<h3>Adjetivos con SER</h3><div class="grid">${VOCAB.map(card).join("")}</div>
-   <h3>Palabras útiles</h3><div class="grid">${EXTRA.map(card).join("")}</div>`;
+  `<h3>Adjetivos con SER</h3><p class="lead" style="margin-top:-4px">Top line: singular (one person). Gray line: plural (more than one).</p>
+   <div class="grid">${VOCAB.map(w=>card(w,true)).join("")}</div>
+   <h3>Palabras útiles</h3><div class="grid">${EXTRA.map(w=>card(w,false)).join("")}</div>`;
 document.addEventListener("click",e=>{
   const s=e.target.closest("[data-say]");if(s)say(s.dataset.say);
   const en=e.target.closest(".hide-en .vcard .en");if(en)en.classList.toggle("show");
@@ -310,6 +351,67 @@ document.getElementById("newRound").onclick=newRound;
 document.getElementById("again").onclick=newRound;
 newRound();
 
+/* ---------- PLURALS ---------- */
+const BOYS_OR_MIX="a group of boys, or boys and girls together → masculine plural";
+const SUBJECTS=[
+  {t:"Yo (Sofía)",v:"soy",g:"f",n:"s",why:"Sofía is one girl → feminine singular"},
+  {t:"Andrés, tú",v:"eres",g:"m",n:"s",why:"Andrés is one boy → masculine singular"},
+  {t:"Mateo",v:"es",g:"m",n:"s",why:"Mateo is one boy → masculine singular"},
+  {t:"Lucía",v:"es",g:"f",n:"s",why:"Lucía is one girl → feminine singular"},
+  {t:"Nosotras",v:"somos",g:"f",n:"pl",why:"Nosotras = a group of only girls → feminine plural"},
+  {t:"Nosotros",v:"somos",g:"m",n:"pl",why:"Nosotros = "+BOYS_OR_MIX},
+  {t:"Ellos",v:"son",g:"m",n:"pl",why:"Ellos = "+BOYS_OR_MIX},
+  {t:"Ellas",v:"son",g:"f",n:"pl",why:"Ellas = a group of only girls → feminine plural"},
+  {t:"Ustedes (Ana y Elena)",v:"son",g:"f",n:"pl",why:"Ana and Elena are two girls → feminine plural"},
+  {t:"Ustedes (Diego y Marcos)",v:"son",g:"m",n:"pl",why:"Diego and Marcos are two boys → masculine plural"},
+  {t:"Mis amigas",v:"son",g:"f",n:"pl",why:"Amigas = a group of girls → feminine plural"},
+  {t:"Mis hermanos",v:"son",g:"m",n:"pl",why:"Hermanos = "+BOYS_OR_MIX},
+  {t:"Mateo y Lucía",v:"son",g:"m",n:"pl",why:"A boy and a girl together → masculine plural"},
+  {t:"Las chicas",v:"son",g:"f",n:"pl",why:"Las chicas = a group of girls → feminine plural"}
+];
+const P_TOTAL=10;
+let pq=null,pi=0,pscore=0,pFirst=true;
+const $=id=>document.getElementById(id);
+function ruleNote(w,g,n){
+  const same=w.m===(w.f||w.m)?` <b>${w.m}</b> is the same for boys and girls.`:"";
+  const base=form(w,g,"s");
+  const pl=n==="pl"?` Plural: <b>${base}</b> ${/[aeiouáéíóú]$/.test(base)?"ends in a vowel → add <b>-s</b>":"ends in a consonant → add <b>-es</b>"}.`:"";
+  return same+pl;
+}
+let pSubj=[],pWords=[];
+function pNew(){
+  if(pi===0){pSubj=shuffle(SUBJECTS);pWords=shuffle(VOCAB);}
+  const s=pSubj[pi%pSubj.length], w=pWords[pi%pWords.length];
+  pq={s,w,ans:form(w,s.g,s.n)};pFirst=true;
+  $("pNum").textContent=pi+1;$("pScore").textContent=pscore;
+  $("pSent").innerHTML=`${s.t} ${s.v} <span class="blank" id="pBlank">&nbsp;</span>.<small>(${w.m} = ${w.en})</small>`;
+  $("pChoices").innerHTML=shuffle(allForms(w)).map(f=>`<button class="tile" data-f="${f}">${f}</button>`).join("");
+  $("pFb").innerHTML="";$("pNext").hidden=true;
+}
+$("pChoices").addEventListener("click",e=>{
+  const t=e.target.closest(".tile");if(!t||t.disabled||$("pNext").hidden===false)return;
+  if(t.dataset.f===pq.ans){
+    if(pFirst)pscore++;
+    t.classList.add("done");$("pBlank").textContent=pq.ans;
+    $("pChoices").querySelectorAll(".tile").forEach(x=>x.disabled=true);
+    $("pFb").innerHTML=`<b style="color:var(--ok)">¡Correcto!</b> ${pq.s.why}.${ruleNote(pq.w,pq.s.g,pq.s.n)}`;
+    $("pScore").textContent=pscore;
+    say(`${pq.s.t.replace(/\(.*?\)/,"")} ${pq.s.v} ${pq.ans}`);
+    $("pNext").textContent=pi+1<P_TOTAL?"Siguiente":"Ver resultado";$("pNext").hidden=false;$("pNext").focus();
+  }else{
+    pFirst=false;t.classList.add("no","wrong");t.disabled=true;setTimeout(()=>t.classList.remove("wrong"),450);
+    $("pFb").innerHTML=`<b style="color:var(--bad)">Try again.</b> Look at the subject: one person or more? Boys, girls, or a mix?`;
+  }
+});
+$("pNext").onclick=()=>{
+  pi++;
+  if(pi<P_TOTAL)return pNew();
+  $("pWinMsg").textContent=`You got ${pscore} of ${P_TOTAL} right on the first try.`;
+  $("pWin").hidden=false;$("pNext").hidden=true;
+};
+$("pAgain").onclick=()=>{pi=0;pscore=0;$("pWin").hidden=true;pNew();};
+pNew();
+
 /* ---------- READING ---------- */
 const L="ABCD";
 const quiz=document.getElementById("quiz");
@@ -340,5 +442,3 @@ document.getElementById("reset").onclick=()=>{
 </script>
 </body>
 </html>
-
-</body></html>
