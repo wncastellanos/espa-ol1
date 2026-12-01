@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gustar e ir – Español 1</title>
+<style>
+:root{
+  --bg:#fffdf8;--card:#ffffff;--ink:#2e2219;--muted:#6e5c4d;--line:#ece2d2;
+  --brand:#6b4428;--brand-soft:#f6ecdf;--accent:#d9b13b;--accent-soft:#fff5d1;--butter:#f6dc85;
+  --ok:#2e7d4f;--ok-soft:#e2f3e8;--bad:#b83a3a;--bad-soft:#f8e3e3;--radius:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Verdana,system-ui,sans-serif;font-size:17px;line-height:1.55}
+button{font:inherit}
+button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+header{background:var(--brand);color:#fff;padding:26px 16px 0;border-bottom:6px solid var(--butter)}
+.hin{max-width:960px;margin:0 auto}
+header h1{margin:0;font-size:1.9rem;line-height:1.2}
+header .sub{color:var(--butter);margin:4px 0 18px;font-weight:600}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{background:rgba(255,255,255,.14);color:#fff;border:none;border-radius:12px 12px 0 0;padding:10px 16px;cursor:pointer;font-weight:700;display:flex;align-items:center;gap:8px}
+.tabs button .n{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.22);font-size:.85rem}
+.tabs button[aria-selected="true"]{background:var(--butter);color:var(--brand)}
+.tabs button[aria-selected="true"] .n{background:var(--brand);color:#fff}
+main{max-width:960px;margin:0 auto;padding:22px 16px 60px}
+section{display:flex;flex-direction:column;gap:16px}
+section[hidden]{display:none}
+h2{color:var(--brand);margin:0;font-size:1.6rem}
+h3{color:var(--brand);margin:8px 0 0;font-size:1.25rem}
+.lead{color:var(--muted);margin:0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+.tip{background:var(--accent-soft)}
+.tip h4{margin:0 0 6px;color:var(--brand)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+table{border-collapse:collapse;width:100%;margin:6px 0 10px;background:#fff}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--brand-soft);color:var(--brand);font-size:.9rem}
+.hl{color:var(--brand);font-weight:700}
+.btn{background:var(--brand);color:#fff;border:2px solid var(--brand);border-radius:10px;padding:9px 18px;cursor:pointer;font-weight:700}
+.btn.ghost{background:#fff;color:var(--brand)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.say{width:34px;height:34px;border-radius:50%;border:none;background:var(--brand-soft);color:var(--brand);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none;padding:0}
+.say svg{width:17px;height:17px}
+.no-tts .say{display:none}
+/* vocab cards */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:12px}
+.vcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.vcard .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.vcard .es{font-weight:700;font-size:1.08rem}
+.vcard .ex{color:var(--muted);font-size:.9rem}
+.vcard .en{color:var(--brand);font-size:.95rem;margin-top:4px;border-radius:6px;transition:filter .2s}
+.hide-en .vcard .en{filter:blur(6px);cursor:pointer;user-select:none}
+.hide-en .vcard .en.show{filter:none}
+.hint{color:var(--muted);font-size:.92rem}
+/* matching */
+.stats{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted)}
+.stats b{color:var(--ink)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cols h4{margin:0 0 8px;color:var(--brand)}
+.col{display:flex;flex-direction:column;gap:8px}
+.tile{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 14px;text-align:left;cursor:pointer;width:100%;color:var(--ink);font-weight:600}
+.tile:hover{border-color:var(--brand)}
+.tile.sel{border-color:var(--brand);background:var(--brand-soft)}
+.tile.done{border-color:var(--ok);background:var(--ok-soft);color:var(--ok);cursor:default}
+.tile.wrong{border-color:var(--bad);background:var(--bad-soft);color:var(--bad);animation:shake .35s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.win{background:var(--ok-soft);border:1px solid var(--ok);border-radius:12px;padding:14px 16px;color:var(--ok)}
+.win b{font-size:1.1rem}
+/* completa */
+.qcount{color:var(--muted);font-weight:700}
+.psent{font-size:1.45rem;font-weight:700;margin:10px 0 2px}
+.psent .blank{display:inline-block;min-width:150px;border-bottom:3px solid var(--accent);text-align:center;color:var(--brand)}
+.psent .blank.filled{color:var(--ok)}
+.pen{color:var(--muted);margin-bottom:12px}
+.choices{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.choices .tile{text-align:center;font-weight:700}
+.choices .tile.no{border-color:var(--bad);background:var(--bad-soft);color:var(--bad);cursor:not-allowed}
+.fb{margin-top:12px;padding:10px 14px;border-radius:10px;display:none}
+.fb.ok{display:block;background:var(--ok-soft);color:var(--ok)}
+.fb.no{display:block;background:var(--bad-soft);color:var(--bad)}
+/* lectura */
+.person{display:flex;gap:14px;align-items:flex-start}
+.av{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+.av.a{background:var(--butter);color:var(--brand)}
+.av.b{background:var(--brand);color:#fff}
+.person p{margin:4px 0 0}
+.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.q.right{border-color:var(--ok);background:var(--ok-soft)}
+.q.miss{border-color:var(--bad);background:var(--bad-soft)}
+.q .qt{font-weight:700;margin-bottom:8px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
+.opts label{display:flex;gap:8px;align-items:flex-start;border-radius:8px;padding:6px 8px;cursor:pointer}
+.opts label:hover{background:var(--brand-soft)}
+.q .msg{margin-top:8px;font-size:.95rem;display:none}
+.q.right .msg{display:block;color:var(--ok)}
+.q.miss .msg{display:block;color:var(--bad)}
+.qlist{display:flex;flex-direction:column;gap:12px}
+@media (max-width:640px){
+  html,body{font-size:16px}
+  header h1{font-size:1.5rem}
+  .tabs button{font-size:.92rem;padding:8px 12px}
+  .two,.cols,.opts{grid-template-columns:1fr}
+  .choices{grid-template-columns:1fr 1fr}
+  .tile{padding:9px 12px}
+}
+</style>
+</head>
+<body>
+<header><div class="hin">
+  <h1>Gustar e ir: ¿Qué te gusta? ¿Adónde vas?</h1>
+  <p class="sub">Español 1 · Practice saying what you like and where you go</p>
+  <div class="tabs" role="tablist" id="tabs">
+    <button role="tab" aria-selected="true" data-t="vocab"><span class="n">1</span>Vocabulario</button>
+    <button role="tab" aria-selected="false" data-t="match"><span class="n">2</span>Emparejar</button>
+    <button role="tab" aria-selected="false" data-t="comp"><span class="n">3</span>Completa</button>
+    <button role="tab" aria-selected="false" data-t="lect"><span class="n">4</span>Lectura</button>
+  </div>
+</div></header>
+
+<main>
+<!-- 1 VOCABULARIO -->
+<section id="vocab">
+  <h2>1. Vocabulario</h2>
+  <p class="lead">Study the rules and the words. Click the speaker to hear them. When you feel ready, hide the English and test yourself.</p>
+  <div class="two">
+    <div class="box tip">
+      <h4>Recuerda: IR (to go)</h4>
+      <table>
+        <tr><th>Subject</th><th>ir</th></tr>
+        <tr><td>yo</td><td class="hl">voy</td></tr>
+        <tr><td>tú</td><td class="hl">vas</td></tr>
+        <tr><td>él / ella / usted</td><td>va</td></tr>
+        <tr><td>nosotros / nosotras</td><td>vamos</td></tr>
+        <tr><td>ellos / ellas / ustedes</td><td>van</td></tr>
+      </table>
+      <p style="margin:0"><b>a + la</b> = <b>a la</b> → Voy a la biblioteca.<br><b>a + el</b> = <b>al</b> → ¿Vas al parque? (never <s>a el</s>)<br><b>¿Vas…?</b> → <b>Voy…</b> (a tú question gets a yo answer)</p>
+    </div>
+    <div class="box tip">
+      <h4>Recuerda: GUSTAR (to like)</h4>
+      <table>
+        <tr><th>What you like</th><th>Use</th><th>Example</th></tr>
+        <tr><td>an activity (verb)</td><td class="hl">gusta</td><td>Me gusta bailar.</td></tr>
+        <tr><td>one thing (el / la)</td><td class="hl">gusta</td><td>Me gusta la playa.</td></tr>
+        <tr><td>more than one (los / las)</td><td class="hl">gustan</td><td>Me gustan los gatos.</td></tr>
+      </table>
+      <p style="margin:0">(a mí) <b>me</b> · (a ti) <b>te</b> · (a ella / él) <b>le</b> · (a nosotros) <b>nos</b> · (a ellos) <b>les</b><br><b>No</b> me gusta cantar. · <b>¿Te gusta…?</b> → <b>Me</b> gusta…<br>Agree: A mí <b>también</b> (+) · A mí <b>tampoco</b> (−)</p>
+    </div>
+  </div>
+  <div class="row">
+    <button class="btn" id="hideBtn" type="button">Hide English</button>
+    <span class="hint" id="hideHint" hidden>Click a blurred word to check yourself.</span>
+  </div>
+  <div id="vocabWrap"></div>
+</section>
+
+<!-- 2 EMPAREJAR -->
+<section id="match" hidden>
+  <h2>2. Emparejar</h2>
+  <p class="lead">Click a Spanish word or phrase, then click its English meaning. Match all six to finish the round.</p>
+  <div class="row">
+    <button class="btn" id="newRound" type="button">Nueva ronda</button>
+    <div class="stats"><span>Rondas: <b id="mRounds">0</b></span><span>Correctas: <b id="mRight">0</b></span><span>Intentos: <b id="mTries">0</b></span></div>
+  </div>
+  <div class="box">
+    <div class="cols">
+      <div><h4>Español</h4><div class="col" id="colEs"></div></div>
+      <div><h4>English</h4><div class="col" id="colEn"></div></div>
+    </div>
+  </div>
+  <div id="mWin"></div>
+</section>
+
+<!-- 3 COMPLETA -->
+<section id="comp" hidden>
+  <h2>3. Completa</h2>
+  <p class="lead">Choose the word that completes the sentence. Ask yourself: Is it <b>yo</b> or <b>tú</b>? Is the place <b>el</b> or <b>la</b>? Is the thing an activity, one thing, or more than one?</p>
+  <div class="box" id="compBox">
+    <div class="qcount" id="cCount"></div>
+    <div class="psent" id="cSent"></div>
+    <div class="pen" id="cEn"></div>
+    <div class="choices" id="cChoices"></div>
+    <div class="fb" id="cFb"></div>
+    <div class="row" style="margin-top:14px"><button class="btn" id="cNext" type="button" disabled>Siguiente</button></div>
+  </div>
+</section>
+
+<!-- 4 LECTURA -->
+<section id="lect" hidden>
+  <h2>4. Lectura</h2>
+  <p class="lead">Read about Isabel and Tomás. Then choose ONE answer for each question. You can go back to the reading as many times as you need.</p>
+  <div class="box person"><div class="av a">I</div><div><b>Isabel</b> <button class="say" data-say-id="pIsabel" type="button" aria-label="Escuchar"></button>
+    <p id="pIsabel">¡Hola! Me llamo Isabel. Me gusta mucho leer, y también me gustan las flores. Los sábados voy al parque con mi perro. Después, voy a la biblioteca porque me gustan los libros de misterio. No me gustan los deportes y no me gusta nadar. Los domingos voy a la iglesia con mi familia. ¿Y tú? ¿Adónde vas los sábados?</p></div></div>
+  <div class="box person"><div class="av b">T</div><div><b>Tomás</b> <button class="say" data-say-id="pTomas" type="button" aria-label="Escuchar"></button>
+    <p id="pTomas">Hola, soy Tomás. Me gustan los deportes y me gusta nadar. Después de clase, voy al gimnasio. Los sábados voy a la playa. Me gusta la música, pero no me gusta cantar. También me gustan los chocolates. Hoy no voy a la playa: voy al cine con mis amigos. ¿Te gustan las películas?</p></div></div>
+  <h3>Preguntas</h3>
+  <form class="qlist" id="quiz" onsubmit="return false"></form>
+  <div class="row">
+    <button class="btn" id="checkQ" type="button">Check my answers</button>
+    <button class="btn ghost" id="resetQ" type="button">Try again</button>
+    <b id="qResult" style="color:var(--brand)"></b>
+  </div>
+</section>
+</main>
+
+<script>
+(function(){
+function $(id){return document.getElementById(id)}
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+
+/* ---------- speech ---------- */
+var voice=null,tts='speechSynthesis' in window;
+function pick(){if(!tts)return;var v=speechSynthesis.getVoices();voice=v.find(function(x){return /^es(-|_)(MX|US)/i.test(x.lang)})||v.find(function(x){return /^es/i.test(x.lang)})||null}
+if(tts){pick();speechSynthesis.onvoiceschanged=pick}else document.documentElement.classList.add('no-tts');
+function say(t){if(!tts)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang=voice?voice.lang:'es-MX';if(voice)u.voice=voice;u.rate=.85;speechSynthesis.speak(u)}
+var ICON='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+function sayBtn(text){var b=el('button','say',ICON);b.type='button';b.setAttribute('aria-label','Escuchar');b.onclick=function(e){e.stopPropagation();say(text)};return b}
+[].forEach.call(document.querySelectorAll('[data-say-id]'),function(b){b.innerHTML=ICON;b.onclick=function(){say($(b.dataset.sayId).textContent)}});
+
+/* ---------- tabs ---------- */
+var tabs=[].slice.call(document.querySelectorAll('#tabs button'));
+tabs.forEach(function(t){t.onclick=function(){
+  tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);$(x.dataset.t).hidden=!on});
+  if(tts)speechSynthesis.cancel();window.scrollTo({top:0,behavior:'smooth'})}});
+
+/* ---------- vocabulary ---------- */
+var VOCAB=[
+ {h:'Ir (to go)',note:'Focus on voy and vas. Know the others too.',items:[
+  ['voy','yo voy','I go / I\'m going'],['vas','tú vas','you go / you\'re going'],['va','él / ella / usted va','he / she goes; you (formal) go'],['vamos','nosotros vamos','we go'],['van','ellos / ellas / ustedes van','they go; you all go'],['¿Adónde vas?','—Voy al parque.','Where are you going?']]},
+ {h:'Lugares',note:'Top line: the place. Gray line: with ir (al = a + el).',items:[
+  ['la biblioteca','Voy a la biblioteca.','the library'],['el parque','Voy al parque.','the park'],['la cafetería','Voy a la cafetería.','the cafeteria'],['el gimnasio','Voy al gimnasio.','the gym'],
+  ['la iglesia','Voy a la iglesia.','church'],['el cine','Voy al cine.','the movie theater'],['la playa','Voy a la playa.','the beach'],['el centro comercial','Voy al centro comercial.','the mall']]},
+ {h:'¿Cuándo?',items:[['hoy','Hoy voy al cine.','today'],['los lunes','Los lunes voy al gimnasio.','on Mondays'],['los sábados','Los sábados voy al parque.','on Saturdays'],['los domingos','Los domingos voy a la iglesia.','on Sundays'],['después de clase','Voy a casa después de clase.','after class']]},
+ {h:'Gustar (to like)',note:'Focus on me and te. Know the others too.',items:[
+  ['me gusta / me gustan','A mí me gusta leer.','I like'],['te gusta / te gustan','¿Te gusta leer?','you like'],['le gusta / le gustan','A ella le gusta leer.','he / she likes'],['nos gusta / nos gustan','Nos gusta la música.','we like'],['les gusta / les gustan','Les gustan los libros.','they like'],
+  ['no me gusta','No me gusta cantar.','I don\'t like'],['¿Te gusta…?','—Sí, me gusta.','Do you like…?'],['A mí también.','—Me gusta bailar. —A mí también.','Me too.'],['A mí tampoco.','—No me gusta nadar. —A mí tampoco.','Me neither.'],['porque','Voy al parque porque me gusta dibujar.','because']]},
+ {h:'Actividades → gusta',note:'Activities are verbs (infinitives), so they always use gusta.',items:[
+  ['bailar','Me gusta bailar.','to dance'],['cantar','Me gusta cantar.','to sing'],['leer','Me gusta leer.','to read'],['escribir','Me gusta escribir.','to write'],['dibujar','Me gusta dibujar.','to draw'],['nadar','Me gusta nadar.','to swim'],['escuchar música','Me gusta escuchar música.','to listen to music'],['practicar deportes','Me gusta practicar deportes.','to play sports']]},
+ {h:'Cosas → gusta o gustan',note:'One thing (el / la) → gusta. More than one (los / las) → gustan.',items:[
+  ['la playa','Me gusta la playa.','the beach'],['el chocolate','Me gusta el chocolate.','chocolate'],['la música','Me gusta la música.','music'],['la pizza','Me gusta la pizza.','pizza'],
+  ['los gatos','Me gustan los gatos.','cats'],['los perros','Me gustan los perros.','dogs'],['los chocolates','Me gustan los chocolates.','chocolates'],['las flores','Me gustan las flores.','flowers'],['las películas','Me gustan las películas.','movies'],['los libros','Me gustan los libros.','books'],['los deportes','Me gustan los deportes.','sports']]}
+];
+var vw=$('vocabWrap');
+VOCAB.forEach(function(g){
+  vw.appendChild(el('h3',null,g.h));
+  if(g.note)vw.appendChild(el('p','lead',g.note));
+  var grid=el('div','vgrid');grid.style.marginTop='10px';
+  g.items.forEach(function(it){
+    var c=el('div','vcard');var top=el('div','top');top.appendChild(el('span','es',it[0]));top.appendChild(sayBtn(it[0]+'. '+it[1]));c.appendChild(top);
+    c.appendChild(el('span','ex',it[1]));var en=el('span','en',it[2]);en.onclick=function(){en.classList.toggle('show')};c.appendChild(en);grid.appendChild(c)});
+  vw.appendChild(grid)});
+$('hideBtn').onclick=function(){var on=document.body.classList.toggle('hide-en');this.textContent=on?'Show English':'Hide English';$('hideHint').hidden=!on;
+  if(!on)[].forEach.call(document.querySelectorAll('.vcard .en.show'),function(x){x.classList.remove('show')})};
+
+/* ---------- emparejar ---------- */
+var POOL=[];VOCAB.forEach(function(g){g.items.forEach(function(it){POOL.push([it[0],it[2]])})});
+var dedup={};POOL=POOL.filter(function(p){if(dedup[p[1]])return false;dedup[p[1]]=1;return true});
+var M={rounds:0,right:0,tries:0,sel:null,left:0};
+function newRound(){
+  $('mWin').innerHTML='';var set=shuffle(POOL).slice(0,6);M.sel=null;M.left=6;M.miss=0;
+  var es=$('colEs'),en=$('colEn');es.innerHTML='';en.innerHTML='';
+  shuffle(set).forEach(function(p){var b=el('button','tile',p[0]);b.type='button';b.dataset.k=p[1];b.dataset.side='es';b.onclick=function(){say(p[0]);pickTile(b)};es.appendChild(b)});
+  shuffle(set).forEach(function(p){var b=el('button','tile',p[1]);b.type='button';b.dataset.k=p[1];b.dataset.side='en';b.onclick=function(){pickTile(b)};en.appendChild(b)});
+}
+function pickTile(b){
+  if(b.classList.contains('done'))return;
+  if(M.sel===b){b.classList.remove('sel');M.sel=null;return}
+  if(!M.sel||M.sel.dataset.side===b.dataset.side){if(M.sel)M.sel.classList.remove('sel');M.sel=b;b.classList.add('sel');return}
+  var a=M.sel;M.sel=null;a.classList.remove('sel');
+  if(a.dataset.k===b.dataset.k){[a,b].forEach(function(x){x.classList.add('done');x.disabled=true});M.right++;M.left--;$('mRight').textContent=M.right;
+    if(!M.left){M.rounds++;$('mRounds').textContent=M.rounds;var w=el('div','win','<b>¡Excelente!</b><br>'+(M.miss?'You matched all 6 in '+(6+M.miss)+' tries.':'Perfect round — no mistakes!')+'<div style="margin-top:10px"></div>');
+      var r=el('button','btn','Otra ronda');r.type='button';r.onclick=newRound;w.lastChild.appendChild(r);$('mWin').appendChild(w)}}
+  else{M.tries++;M.miss++;$('mTries').textContent=M.tries;[a,b].forEach(function(x){x.classList.remove('wrong');void x.offsetWidth;x.classList.add('wrong');setTimeout(function(){x.classList.remove('wrong')},450)})}
+}
+$('newRound').onclick=newRound;newRound();
+
+/* ---------- completa ---------- */
+var CQ=[
+ ['Yo ___ al parque.','I go to the park.',['voy','vas','va','van'],'Yo → voy.'],
+ ['¿Tú ___ a la playa?','Do you go to the beach?',['vas','voy','va','vamos'],'Tú → vas.'],
+ ['¿Adónde ___ los sábados?','Where do you go on Saturdays?',['vas','voy','va','van'],'Asking a friend (tú) → vas.'],
+ ['Voy ___ biblioteca.','I go to the library.',['a la','al','a el','la'],'la biblioteca is feminine → a la.'],
+ ['¿Vas ___ cine?','Are you going to the movies?',['al','a la','a el','el'],'el cine → a + el = al.'],
+ ['Voy ___ gimnasio después de clase.','I go to the gym after class.',['al','a la','a el','en'],'el gimnasio → al.'],
+ ['Los domingos voy ___ iglesia.','On Sundays I go to church.',['a la','al','a el','el'],'la iglesia → a la.'],
+ ['—¿Vas al centro comercial? —Sí, ___ al centro comercial.','Yes, I\'m going to the mall.',['voy','vas','va','vamos'],'A tú question gets a yo answer: voy.'],
+ ['—¿Vas a la playa hoy? —No, no ___ a la playa.','No, I\'m not going to the beach.',['voy','vas','va','van'],'Answer about yourself: no voy.'],
+ ['Mi amiga ___ a la cafetería.','My friend goes to the cafeteria.',['va','vas','voy','van'],'Mi amiga = ella → va.'],
+ ['Ana y yo ___ al parque.','Ana and I go to the park.',['vamos','van','voy','va'],'Ana y yo = nosotras → vamos.'],
+ ['Me ___ bailar.','I like to dance.',['gusta','gustan','gusto','gustas'],'bailar is an activity → gusta.'],
+ ['Me ___ los gatos.','I like cats.',['gustan','gusta','gusto','gustas'],'los gatos is more than one → gustan.'],
+ ['Me ___ la playa.','I like the beach.',['gusta','gustan','gusto','gustas'],'la playa is one thing → gusta.'],
+ ['Te ___ las flores.','You like flowers.',['gustan','gusta','gusto','gustas'],'las flores is more than one → gustan.'],
+ ['Me ___ los chocolates.','I like chocolates.',['gustan','gusta','gusto','gustas'],'los chocolates is plural → gustan.'],
+ ['Me ___ el chocolate.','I like chocolate.',['gusta','gustan','gusto','gustas'],'el chocolate is one thing → gusta.'],
+ ['Me ___ leer y escribir.','I like to read and write.',['gusta','gustan','gusto','gustas'],'Two activities still use gusta.'],
+ ['¿___ gusta la música?','Do you like music?',['Te','Me','Le','Les'],'Asking a friend (tú) → te.'],
+ ['—¿Te gusta cantar? —Sí, ___ gusta cantar.','Yes, I like to sing.',['me','te','le','nos'],'A te question gets a me answer.'],
+ ['—¿Te gustan los perros? —No, no me ___ los perros.','No, I don\'t like dogs.',['gustan','gusta','gusto','gustas'],'los perros is plural → gustan.'],
+ ['___ me gusta nadar.','I don\'t like to swim.',['No','Sí','Tampoco','También'],'No goes before me.'],
+ ['—Me gusta dibujar. —A mí ___.','Me too.',['también','tampoco','sí','no'],'Agreeing with a positive → también.'],
+ ['—No me gustan los deportes. —A mí ___.','Me neither.',['tampoco','también','sí','no'],'Agreeing with a negative → tampoco.'],
+ ['A mí ___ gusta el chocolate.','I like chocolate.',['me','te','le','les'],'a mí → me.'],
+ ['A ti ___ gustan las películas.','You like movies.',['te','me','le','nos'],'a ti → te.'],
+ ['Voy a la biblioteca porque me ___ leer.','I go to the library because I like to read.',['gusta','gustan','gusto','voy'],'leer is an activity → gusta.'],
+ ['Voy al parque porque me ___ las flores.','I go to the park because I like the flowers.',['gustan','gusta','gusto','gustas'],'las flores is plural → gustan.']
+];
+var C={set:[],i:0,score:0,first:true};
+function newPractice(){C.set=shuffle(CQ).slice(0,10);C.i=0;C.score=0;showQ()}
+function showQ(){
+  var q=C.set[C.i];C.first=true;
+  $('cCount').textContent='Pregunta '+(C.i+1)+' de 10';
+  $('cSent').innerHTML=q[0].replace('___','<span class="blank" id="cBlank">&nbsp;</span>');
+  $('cEn').textContent='('+q[1]+')';$('cFb').className='fb';
+  var ch=$('cChoices');ch.innerHTML='';
+  shuffle(q[2]).forEach(function(o){var b=el('button','tile',o);b.type='button';b.onclick=function(){answer(b,o)};ch.appendChild(b)});
+  var n=$('cNext');n.disabled=true;n.textContent=C.i===9?'Ver resultado':'Siguiente';n.onclick=function(){if(C.i===9)finish();else{C.i++;showQ()}};
+}
+function answer(b,o){
+  var q=C.set[C.i];if($('cNext').disabled===false)return;
+  if(o===q[2][0]){
+    if(C.first)C.score++;var bl=$('cBlank');bl.textContent=o;bl.classList.add('filled');b.classList.add('done');
+    [].forEach.call($('cChoices').children,function(x){x.disabled=true});
+    $('cFb').className='fb ok';$('cFb').innerHTML='<b>¡Correcto!</b> '+q[3];
+    say(q[0].replace('___',o).replace(/—/g,' '));$('cNext').disabled=false;
+  }else{C.first=false;b.classList.add('no');b.disabled=true;$('cFb').className='fb no';$('cFb').innerHTML='<b>Try again.</b> Check: yo or tú? el or la? An activity, one thing, or more than one?'}
+}
+function finish(){
+  $('cCount').textContent='';$('cSent').textContent='';$('cEn').textContent='';$('cChoices').innerHTML='';
+  $('cFb').className='fb ok';$('cFb').innerHTML='<b>¡Muy bien!</b> You got '+C.score+' of 10 right on the first try.';
+  var n=$('cNext');n.textContent='Nueva práctica';n.disabled=false;n.onclick=newPractice;
+}
+newPractice();
+
+/* ---------- lectura ---------- */
+var LQ=[
+ ['Besides reading, what does Isabel like?',['Flowers','Sports','Chocolates','Swimming'],'"…y también me gustan las flores."'],
+ ['Where does Isabel go first on Saturdays?',['To the park with her dog','To the library','To church','To the beach'],'"Los sábados voy al parque con mi perro. Después, voy a la biblioteca…"'],
+ ['Why does Isabel go to the library?',['She likes mystery books.','She has to study.','Her family goes there.','She likes flowers.'],'"…porque me gustan los libros de misterio."'],
+ ['What does Isabel NOT like?',['Sports and swimming','Reading and flowers','Her dog','Church'],'"No me gustan los deportes y no me gusta nadar."'],
+ ['Where does Isabel go on Sundays?',['To church with her family','To the park','To the mall','To the gym'],'"Los domingos voy a la iglesia con mi familia."'],
+ ['Where does Tomás go after class?',['To the gym','To the beach','To the movies','To the library'],'"Después de clase, voy al gimnasio."'],
+ ['What does Tomás like that Isabel does NOT?',['Sports and swimming','Flowers','Reading','Church'],'Tomás: "Me gustan los deportes y me gusta nadar." Isabel: "No me gustan los deportes…"'],
+ ['What does Tomás NOT like?',['Singing','Music','Chocolates','Swimming'],'"Me gusta la música, pero no me gusta cantar."'],
+ ['Where does Tomás usually go on Saturdays?',['To the beach','To the park','To the movies','To church'],'"Los sábados voy a la playa."'],
+ ['Where is Tomás going today?',['To the movies with friends','To the beach','To the gym','To the library'],'"Hoy no voy a la playa: voy al cine con mis amigos."'],
+ ['Which statement is true?',['Isabel likes flowers, and Tomás likes chocolates.','Both of them like to swim.','Tomás likes to sing.','Isabel goes to the beach on Saturdays.'],'Isabel: "me gustan las flores." Tomás: "me gustan los chocolates."'],
+ ['Isabel asks: "¿Adónde vas los sábados?" Which is a correct answer?',['Voy a la playa.','Vas a la playa.','Voy al playa.','Me gusta la playa.'],'A tú question gets a yo answer (voy). la playa → a la.']
+];
+var LETTERS='ABCD',form=$('quiz'),order=[];
+LQ.forEach(function(q,i){
+  var d=el('div','q');d.appendChild(el('div','qt',(i+1)+'. '+q[0]));var o=el('div','opts');
+  var opts=shuffle(q[1]);order[i]=opts;
+  opts.forEach(function(t,j){var l=el('label');var r=el('input');r.type='radio';r.name='q'+i;r.value=t;l.appendChild(r);l.appendChild(document.createTextNode(LETTERS[j]+'. '+t));o.appendChild(l)});
+  d.appendChild(o);d.appendChild(el('div','msg'));form.appendChild(d)});
+$('checkQ').onclick=function(){
+  var c=0;[].forEach.call(form.children,function(d,i){var pick=form.querySelector('input[name=q'+i+']:checked');var m=d.querySelector('.msg');d.classList.remove('right','miss');
+    if(!pick){d.classList.add('miss');m.textContent='Choose an answer.';return}
+    if(pick.value===LQ[i][1][0]){c++;d.classList.add('right');m.innerHTML='<b>¡Correcto!</b> '+LQ[i][2]}
+    else{d.classList.add('miss');m.textContent='Not quite. Go back to the reading and look for the clue. Try again!'}});
+  $('qResult').textContent=c+' / '+LQ.length+(c===LQ.length?' — ¡Fantástico!':'');
+};
+$('resetQ').onclick=function(){form.reset();[].forEach.call(form.children,function(d){d.classList.remove('right','miss')});$('qResult').textContent=''};
+})();
+</script>
+</body>
+</html>
