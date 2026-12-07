@@ -1,0 +1,316 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Juego de repaso</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a classroom game show projected on the board
+   IDEA a TV quiz board made of butter-yellow tiles on a chocolate stage, pods as podiums
+   PICTURE the 6x4 board itself, then full-screen question cards and pod writing cards
+   COLOUR chocolate #3a2416 stage, butter #f3d675 tiles, white cards, pod colours as accents
+   TYPE Fredoka display + Figtree text
+   LAYOUT header with timer, board fills width, sticky pod scoreboard at bottom; phone stacks */
+:root{color-scheme:light dark;
+--bg:light-dark(#fcf7e6,#1c140e);--stage:light-dark(#3a2416,#2a1a10);--card:light-dark(#ffffff,#2a1f16);--ink:light-dark(#3a2618,#f6eedd);--muted:light-dark(#7a6452,#c4b199);--line:light-dark(#e9dcbf,#45372a);
+--butter:#f3d675;--butter-d:#e6bf45;--brown:light-dark(#6b4226,#e9c99a);--ok:light-dark(#3d7535,#8fd28a);--okbg:light-dark(#e6f2df,#1f3320);--soft:light-dark(#fff5c9,#3a3018)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+h1,h2,h3,.disp{font-family:Fredoka,Figtree,sans-serif;letter-spacing:-.01em;line-height:1.1;margin:0}
+button{font:inherit;cursor:pointer;color:inherit}
+.gut{padding-left:max(3vw,16px,env(safe-area-inset-left,0px));padding-right:max(3vw,16px,env(safe-area-inset-right,0px))}
+header{background:var(--stage);color:#fff6dc;padding-block:12px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;border-bottom:5px solid var(--butter)}
+header h1{font-size:clamp(22px,3vw,34px)}
+header h1 span{color:var(--butter)}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+.nb{background:transparent;border:2px solid #7a5a40;color:#fff6dc;border-radius:99px;padding:6px 14px;font-weight:700;font-size:15px}
+.nb.on{background:var(--butter);border-color:var(--butter);color:#3a2416}
+.timer{display:flex;align-items:center;gap:6px;background:#2a180d;border-radius:14px;padding:5px 8px}
+.timer .t{font:700 28px/1 Fredoka,sans-serif;min-width:3.2em;text-align:center;color:var(--butter);font-variant-numeric:tabular-nums}
+.timer .t.end{color:#ff9c8f;animation:blink .6s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+.timer button{background:#4a2f1d;border:0;color:#fff6dc;border-radius:8px;padding:6px 9px;font-weight:700;font-size:14px}
+main{flex:1;padding-block:18px 24px}
+.view[hidden]{display:none}
+.board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;background:var(--stage);padding:10px;border-radius:18px}
+.cat{font:600 clamp(14px,1.6vw,20px)/1.15 Fredoka,sans-serif;color:#fff6dc;text-align:center;padding:10px 4px;display:flex;align-items:center;justify-content:center;min-height:3.4em}
+.tile{background:linear-gradient(#f7e08f,var(--butter));border:0;border-radius:12px;font:700 clamp(24px,3.6vw,46px)/1 Fredoka,sans-serif;color:#4a2c14;min-height:clamp(64px,11vh,110px);box-shadow:inset 0 -5px 0 var(--butter-d)}
+.tile:hover{filter:brightness(1.05);transform:translateY(-2px)}
+.tile.used{background:#4a2f1d;color:#7a5a40;box-shadow:none}
+.tile.used:hover{transform:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{background:var(--brown);color:var(--bg);border:0;border-radius:12px;padding:11px 20px;font-weight:800}
+.btn.y{background:var(--butter);color:#3a2416}
+.btn.g{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.4vw,28px)}
+.lead{color:var(--muted)}
+.overlay{position:fixed;inset:0;background:color-mix(in srgb,var(--stage) 92%,transparent);z-index:30;display:flex;align-items:center;justify-content:center;padding:max(3vw,16px)}
+.overlay[hidden]{display:none}
+.q{background:var(--card);border-radius:22px;max-width:1100px;width:100%;max-height:100%;overflow:auto;padding:clamp(20px,3.5vw,44px);border-top:12px solid var(--butter)}
+.q .meta{font:600 20px Fredoka,sans-serif;color:var(--brown)}
+.q .dbl{display:inline-block;background:#a5322a;color:#fff;border-radius:99px;padding:2px 14px;margin-left:8px;font-size:18px}
+.q .prompt{font:600 clamp(30px,4.6vw,60px)/1.15 Fredoka,sans-serif;margin:14px 0 20px}
+.q .ans{font:600 clamp(24px,3.4vw,44px)/1.2 Fredoka,sans-serif;background:var(--okbg);color:var(--ok);border-radius:14px;padding:14px 20px;margin-bottom:14px}
+.q .why{color:var(--muted);margin:0 0 16px;font-size:19px}
+.podpick{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
+.pp{border:3px solid var(--pc);background:transparent;border-radius:12px;padding:9px 16px;font-weight:800;font-size:18px}
+.pp.on{background:var(--pc);color:#fff}
+.scores{position:sticky;bottom:0;background:var(--stage);border-top:5px solid var(--butter);padding-block:10px calc(10px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;z-index:10}
+.sc{background:#2a180d;border-radius:12px;padding:6px 10px;border-left:8px solid var(--pc);color:#fff6dc;display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 6px}
+.sc input{background:transparent;border:0;color:#fff6dc;font:700 16px Figtree,sans-serif;width:100%;padding:0}
+.sc .pts{font:700 30px/1.05 Fredoka,sans-serif;color:var(--butter);grid-column:1;font-variant-numeric:tabular-nums}
+.sc .adj{grid-row:1/3;grid-column:2;display:flex;flex-direction:column;gap:3px}
+.sc .adj button{background:#4a2f1d;border:0;color:#fff6dc;border-radius:6px;font-size:12px;font-weight:800;padding:3px 6px}
+.sc.lead1{outline:3px solid var(--butter)}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.pc{background:var(--card);border:1px solid var(--line);border-top:10px solid var(--pc);border-radius:16px;padding:14px 16px}
+.pc h3{font-size:22px;display:flex;justify-content:space-between;gap:8px}
+.pc h3 b{color:var(--brown);white-space:nowrap}
+.who{background:var(--soft);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:17px;line-height:1.45}
+.who .nm{font:700 26px Fredoka,sans-serif}
+.chk{display:flex;gap:8px;align-items:flex-start;padding:4px 0;font-size:16px;cursor:pointer}
+.chk input{width:20px;height:20px;margin-top:2px;accent-color:#6b4226;flex:none}
+.step{display:flex;align-items:center;gap:6px;font-size:16px;padding:4px 0}
+.step span{flex:1}
+.step button{width:32px;height:32px;border-radius:8px;border:2px solid var(--line);background:transparent;font-weight:800}
+.step b{min-width:2.6em;text-align:center}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+.targets{columns:2;column-gap:24px;padding-left:1.3em;margin:8px 0 0;font-size:19px}
+.targets li{break-inside:avoid;margin-bottom:6px}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.steps3>div{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:16px}
+.steps3 b{font-family:Fredoka,sans-serif;font-size:19px;display:block}
+.setrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
+.setrow button{width:52px;height:52px;border-radius:12px;border:2px solid var(--line);background:var(--card);font:700 22px Fredoka,sans-serif}
+.setrow button.on{background:var(--butter);border-color:var(--butter-d);color:#3a2416}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:10px;min-height:340px;margin:10px 0 20px}
+.pod{width:min(170px,30vw);text-align:center}
+.pod .col{background:var(--pc);border-radius:12px 12px 0 0;color:#fff;font:700 40px Fredoka,sans-serif;display:flex;align-items:flex-start;justify-content:center;padding-top:10px}
+.pod .n{font:700 22px Fredoka,sans-serif;margin-bottom:4px}
+.pod .p{font-weight:800;color:var(--brown)}
+.rest{max-width:520px;margin:0 auto}
+.rest div{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 4px;font-weight:600}
+@media(max-width:760px){.board{grid-template-columns:repeat(3,minmax(0,1fr))}.cat{display:none}.tile::before{content:attr(data-c);display:block;font:600 12px Figtree,sans-serif;margin-bottom:4px;color:#7a5a30}.two,.steps3{grid-template-columns:1fr}.targets{columns:1}}
+@media(prefers-reduced-motion:reduce){.timer .t.end{animation:none}.tile:hover{transform:none}}
+</style>
+
+<header class="gut">
+  <h1>Repaso <span>en pods</span></h1>
+  <nav id="nav">
+    <button class="nb" data-v="setup">Pods</button>
+    <button class="nb" data-v="board">Tablero</button>
+    <button class="nb" data-v="perfil">Escribir 1 · Perfil</button>
+    <button class="nb" data-v="correo">Escribir 2 · Correo</button>
+    <button class="nb" data-v="final">Ganadoras</button>
+  </nav>
+  <div class="timer" aria-label="Timer">
+    <button data-m="1">1′</button><button data-m="3">3′</button><button data-m="5">5′</button><button data-m="12">12′</button>
+    <div class="t" id="tm">0:00</div>
+    <button id="tmGo">▶</button><button id="tmReset">↺</button>
+  </div>
+</header>
+
+<main class="gut">
+  <section class="view" id="v-setup">
+    <div class="panel" style="max-width:820px">
+      <h2 style="font-size:36px">¿Cuántos pods hay hoy?</h2>
+      <p class="lead">Every pod answers every question on a whiteboard or paper. Show the answer, tap every pod that got it right, and they all get the points.</p>
+      <div class="setrow" id="podCount"></div>
+      <p class="lead" style="margin-top:0">Tap a pod name on the scoreboard at the bottom to rename it. Use + and − there to fix any score.</p>
+      <h3 style="font-size:22px;margin:18px 0 6px">How the game runs</h3>
+      <ol style="margin:0 0 18px;padding-left:1.3em">
+        <li><b>Tablero:</b> 24 questions on ser, tener, ir, gustar, ser + adjective, questions, and fixing mistakes. One tile is hidden ¡Doble!</li>
+        <li><b>Escribir 1 · Perfil:</b> each pod gets a different person card and writes a 3–4 sentence profile together.</li>
+        <li><b>Escribir 2 · Correo:</b> a relay email to a pen pal. The paper passes around the pod, and each girl writes the next target.</li>
+      </ol>
+      <div class="row"><button class="btn y" data-go="board">Empezar el tablero</button><button class="btn g" id="resetAll">Nuevo juego</button><span id="resetMsg" class="lead"></span></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-board" hidden>
+    <div class="board" id="board"></div>
+    <p class="lead" style="margin:10px 0 0">Click a tile. Pods write their answer, then show it at the same time.</p>
+  </section>
+
+  <section class="view" id="v-perfil" hidden>
+    <div class="two">
+      <div class="panel">
+        <h2 style="font-size:clamp(28px,3.6vw,42px)">Escribir 1 · Perfil en equipo</h2>
+        <p style="font-size:19px;margin:10px 0 6px">Write a <b>3–4 sentence profile</b> of the person on your pod's card. Use <b>third person</b>: <i>se llama, tiene, es, le gusta</i>.</p>
+        <p class="lead" style="margin:0">One girl writes, everyone helps. Then switch: a new writer reads it aloud.</p>
+      </div>
+      <div class="panel">
+        <h3 style="font-size:22px;margin-bottom:6px">Points (up to 500)</h3>
+        <div style="font-size:17px">Name with <b>se llama</b> · 100<br>Two traits · 100 each<br>Preference with <b>le gusta(n)</b> · 100<br>Uses él/ella forms + endings match · 100</div>
+        <div class="row" style="margin-top:12px"><button class="btn y" id="startP">Start 5 minutes</button><button class="btn g" id="dealP">New cards</button></div>
+      </div>
+    </div>
+    <div class="wgrid" id="perfilGrid"></div>
+  </section>
+
+  <section class="view" id="v-correo" hidden>
+    <div class="panel" style="margin-bottom:16px">
+      <div class="row" style="justify-content:space-between"><h2 style="font-size:clamp(28px,3.6vw,42px)">Escribir 2 · Correo en relevo</h2><button class="btn y" id="startC">Start 12 minutes</button></div>
+      <p style="font-size:19px;margin:8px 0 0">Write <b>one email to a pen pal</b> as your pod. Pass the paper after each target so everyone writes.</p>
+      <ol class="targets">
+        <li>Your name and age <i>(Me llamo… Tengo … años.)</i></li><li>Where you study <i>(Yo estudio en Mount Carmel.)</i></li><li>Two adjectives for your personality <i>(Soy … y …)</i></li><li>Something you do <i>(Yo practico baloncesto.)</i></li>
+        <li>A future plan <i>(Voy a estudiar…)</i></li><li>An obligation <i>(Tengo que practicar español.)</i></li><li>One question that fits your pen pal <i>(¿…?)</i></li>
+      </ol>
+      <p style="margin:6px 0 0"><b>Plus</b> a greeting (¡Hola…!) and a closing (Hasta pronto, Tu amiga…).</p>
+      <div class="steps3">
+        <div><b>1 · Relevo</b>12 min. Pass the paper after every target.</div>
+        <div><b>2 · Revisión</b>Swap with the next pod. Check the 7 targets and circle 2 mistakes. 3 min.</div>
+        <div><b>3 · Arreglen</b>Get your paper back, fix the circled mistakes, and read one line aloud.</div>
+      </div>
+    </div>
+    <div class="wgrid" id="correoGrid"></div>
+  </section>
+
+  <section class="view" id="v-final" hidden>
+    <h2 style="font-size:clamp(34px,5vw,60px);text-align:center">¡Felicidades!</h2>
+    <div class="podium" id="podium"></div>
+    <div class="rest" id="rest"></div>
+  </section>
+</main>
+
+<div class="scores gut" id="scores"></div>
+
+<div class="overlay" id="ov" hidden>
+  <div class="q" role="dialog" aria-modal="true">
+    <div class="meta" id="qMeta"></div>
+    <div class="prompt" id="qPrompt"></div>
+    <div id="qAns" hidden>
+      <div class="ans" id="qA"></div>
+      <p class="why" id="qWhy"></p>
+      <div style="font-weight:800;font-size:19px">Which pods got it right?</div>
+      <div class="podpick" id="qPods"></div>
+    </div>
+    <div class="row">
+      <button class="btn y" id="qShow">Show answer</button>
+      <button class="btn" id="qAward" hidden>Give points</button>
+      <button class="btn g" id="qClose">Back to board</button>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const CATS=['Verbos','Tener','Ir y gustar','Describir','Preguntas','¡Arréglalo!'];
+const Q=[
+ [['Yo ___ Ana. (llamarse)','me llamo','Llamarse: me llamo, te llamas, se llama.'],['Nosotras ___ en la biblioteca. (estudiar)','estudiamos','-ar, nosotras → -amos.'],['Tú ___ historias. (escribir)','escribes','-ir, tú → -es.'],['Elena y yo ___ en Baton Rouge. (vivir)','vivimos','Elena y yo = nosotras → -imos.']],
+ [['Say it in Spanish: "I am 13 years old."','Tengo trece años.','Age uses tener, not ser.'],['Say it in Spanish: "She is hungry."','Ella tiene hambre.','tener hambre = to be hungry.'],['Nosotras ___ que estudiar.','tenemos','tener que + infinitive = to have to.'],['Say it in Spanish: "They have to write a story."','Ellas tienen que escribir una historia.','tienen que + escribir (infinitive).']],
+ [['Yo ___ al parque.','voy','ir: voy, vas, va, vamos, van.'],['A mí me ___ los libros.','gustan','Plural things → gustan.'],['Vamos ___ gimnasio.','al','a + el = al.'],['Say it in Spanish: "I am going to study."','Voy a estudiar.','Future plan: ir + a + infinitive.']],
+ [['Ellas ___ creativas.','son','ellas → son.'],['Mi amiga es ___. (simpático)','simpática','One girl → -a.'],['Los chicos son ___. (trabajador)','trabajadores','-or, boys plural → -es.'],['Say it in Spanish: "Sofía and I are patient and responsible."','Sofía y yo somos pacientes y responsables.','Sofía y yo = nosotras → somos. Plural → -s.']],
+ [['¿___ te llamas?','Cómo','¿Cómo te llamas? → Me llamo…'],['¿___ eres? — Soy de Chile.','De dónde','¿De dónde eres? asks where you are from.'],['¿___ años tienes?','Cuántos','¿Cuántos años tienes? → Tengo … años.'],['Answer in Spanish: ¿Adónde vas los sábados?','Voy al … / Voy a la …','Example: Voy al parque. Voy a la biblioteca.']],
+ [['Yo es inteligente.','Yo soy inteligente.','yo → soy.'],['Ella es catorce años.','Ella tiene catorce años.','Age uses tener.'],['No me gusta los deportes.','No me gustan los deportes.','Plural things → gustan.'],['Las chicas es creativo.','Las chicas son creativas.','ellas → son. Girls plural → creativas.']]];
+const VALS=[100,200,300,400];
+const COLORS=['#6b4226','#c9971c','#a5322a','#3d7535','#2f6f8f','#8a5a9e','#c46a2b','#5c6b2e'];
+const PEOPLE=[
+ ['Camila','13','México','Lafayette','creativa y paciente','dibujar','los deportes'],
+ ['Diego','14','Colombia','Nueva Orleans','activo y sociable','practicar deportes','escribir'],
+ ['Valentina','14','Puerto Rico','Baton Rouge','inteligente y responsable','leer libros','las matemáticas'],
+ ['Mateo','13','España','Metairie','divertido y trabajador','escuchar música','estudiar'],
+ ['Lucía','12','Chile','Houston','seria y trabajadora','escribir poemas','la cafetería'],
+ ['Andrés','15','Perú','Lafayette','paciente y simpático','los gatos','correr'],
+ ['Isabel','13','Argentina','Shreveport','sociable y creativa','bailar','los lunes'],
+ ['Tomás','14','Guatemala','Baton Rouge','tímido e inteligente','los videojuegos','hablar en clase']];
+const PR=[['Name with se llama'],['Trait 1'],['Trait 2'],['Preference with le gusta(n)'],['Uses él/ella forms + endings match']];
+const CT=['1 · Name and age','2 · Where you study','3 · Two personality adjectives','4 · Something you do','5 · Future plan (voy a + infinitive)','6 · Obligation (tengo que + infinitive)','7 · A question for the pen pal ¿…?'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S;
+function fresh(n){return{n:n||6,names:[],board:{},adj:[],perfil:{},correo:{},deal:shuffle([...PEOPLE.keys()]),dbl:Math.floor(Math.random()*24),view:'setup'}}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function save(){try{localStorage.setItem('repasoPods',JSON.stringify(S))}catch(e){}}
+function load(){try{return JSON.parse(localStorage.getItem('repasoPods'))}catch(e){return null}}
+const name=i=>S.names[i]||('Pod '+(i+1));
+function score(i){
+  let t=0;
+  for(const k in S.board){const b=S.board[k];if(b.pods&&b.pods.includes(i))t+=b.v}
+  t+=(S.adj[i]||0);
+  const p=S.perfil[i]||[];t+=p.filter(Boolean).length*100;
+  const c=S.correo[i]||{t:[],v:0,o:0};t+=((c.t||[]).filter(Boolean).length+(c.v||0)+(c.o||0))*100;
+  return t;
+}
+function renderScores(){
+  const sc=[...Array(S.n).keys()].map(score),mx=Math.max(...sc);
+  $('scores').innerHTML=[...Array(S.n).keys()].map(i=>`<div class="sc${sc[i]===mx&&mx>0?' lead1':''}" style="--pc:${COLORS[i]}"><input value="${esc(name(i))}" data-i="${i}" aria-label="Pod name"><div class="pts">${sc[i]}</div><div class="adj"><button data-a="${i}" data-d="100">+100</button><button data-a="${i}" data-d="-100">−100</button></div></div>`).join('');
+}
+$('scores').addEventListener('input',e=>{const i=e.target.dataset.i;if(i!=null){S.names[i]=e.target.value;save()}});
+$('scores').addEventListener('change',()=>render());
+$('scores').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const i=+b.dataset.a;S.adj[i]=(S.adj[i]||0)+ +b.dataset.d;save();renderScores()});
+function renderBoard(){
+  let h=CATS.map(c=>`<div class="cat">${c}</div>`).join('');
+  for(let r=0;r<4;r++)for(let c=0;c<6;c++){const k=c+'-'+r;h+=`<button class="tile${S.board[k]?' used':''}" data-k="${k}" data-c="${CATS[c]}">${S.board[k]?'':VALS[r]}</button>`}
+  $('board').innerHTML=h;
+}
+let cur=null,picked=[];
+$('board').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;const k=t.dataset.k;const [c,r]=k.split('-').map(Number);
+  cur={k,c,r,dbl:(c*4+r)===S.dbl};picked=S.board[k]&&S.board[k].pods?[...S.board[k].pods]:[];
+  const q=Q[c][r];$('qMeta').innerHTML=esc(CATS[c])+' · '+VALS[r]*(cur.dbl?2:1)+' points'+(cur.dbl?'<span class="dbl">¡Doble!</span>':'');
+  $('qPrompt').textContent=q[0];$('qA').textContent=q[1];$('qWhy').textContent=q[2];
+  $('qAns').hidden=true;$('qShow').hidden=false;$('qAward').hidden=true;drawPick();$('ov').hidden=false;$('qShow').focus()});
+function drawPick(){$('qPods').innerHTML=[...Array(S.n).keys()].map(i=>`<button class="pp${picked.includes(i)?' on':''}" style="--pc:${COLORS[i]}" data-p="${i}">${esc(name(i))}</button>`).join('')}
+$('qPods').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const i=+b.dataset.p;picked=picked.includes(i)?picked.filter(x=>x!==i):[...picked,i];drawPick()});
+$('qShow').onclick=()=>{$('qAns').hidden=false;$('qShow').hidden=true;$('qAward').hidden=false};
+$('qAward').onclick=()=>{S.board[cur.k]={v:VALS[cur.r]*(cur.dbl?2:1),pods:picked};save();closeQ()};
+$('qClose').onclick=()=>{if(!$('qAns').hidden&&!S.board[cur.k]){S.board[cur.k]={v:0,pods:[]};save()}closeQ()};
+function closeQ(){$('ov').hidden=true;render()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ov').hidden)$('qClose').click()});
+function renderPerfil(){
+  $('perfilGrid').innerHTML=[...Array(S.n).keys()].map(i=>{const p=PEOPLE[S.deal[i%PEOPLE.length]],ch=S.perfil[i]||[];
+    return `<div class="pc" style="--pc:${COLORS[i]}"><h3>${esc(name(i))}<b>${ch.filter(Boolean).length*100}</b></h3>
+    <div class="who"><div class="nm">${p[0]}</div>${p[1]} años · de ${p[2]} · vive en ${p[3]}<br><b>Es:</b> ${p[4]}<br><b>Le gusta(n):</b> ${p[5]}<br><b>No le gusta(n):</b> ${p[6]}</div>
+    ${PR.map((r,j)=>`<label class="chk"><input type="checkbox" data-pp="${i}" data-j="${j}"${ch[j]?' checked':''}>${r[0]}</label>`).join('')}</div>`}).join('');
+}
+$('perfilGrid').addEventListener('change',e=>{const t=e.target;if(t.dataset.pp==null)return;const i=+t.dataset.pp;(S.perfil[i]=S.perfil[i]||[])[+t.dataset.j]=t.checked;save();render()});
+$('dealP').onclick=()=>{S.deal=shuffle([...PEOPLE.keys()]);save();render()};
+function renderCorreo(){
+  $('correoGrid').innerHTML=[...Array(S.n).keys()].map(i=>{const c=S.correo[i]||{t:[],v:0,o:0};const tot=((c.t||[]).filter(Boolean).length+(c.v||0)+(c.o||0))*100;
+    return `<div class="pc" style="--pc:${COLORS[i]}"><h3>${esc(name(i))}<b>${tot}</b></h3>
+    ${CT.map((t,j)=>`<label class="chk"><input type="checkbox" data-cp="${i}" data-j="${j}"${c.t&&c.t[j]?' checked':''}>${t}</label>`).join('')}
+    <div class="step"><span>Verbs + agreement</span><button data-st="${i}" data-f="v" data-d="-1">−</button><b>${c.v||0}/4</b><button data-st="${i}" data-f="v" data-d="1">+</button></div>
+    <div class="step"><span>Greeting, closing, ¿?</span><button data-st="${i}" data-f="o" data-d="-1">−</button><b>${c.o||0}/3</b><button data-st="${i}" data-f="o" data-d="1">+</button></div></div>`}).join('');
+}
+const getC=i=>S.correo[i]=S.correo[i]||{t:[],v:0,o:0};
+$('correoGrid').addEventListener('change',e=>{const t=e.target;if(t.dataset.cp==null)return;getC(+t.dataset.cp).t[+t.dataset.j]=t.checked;save();render()});
+$('correoGrid').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b)return;const c=getC(+b.dataset.st),f=b.dataset.f,mx=f==='v'?4:3;c[f]=Math.max(0,Math.min(mx,(c[f]||0)+ +b.dataset.d));save();render()});
+function renderFinal(){
+  const r=[...Array(S.n).keys()].map(i=>({i,s:score(i)})).sort((a,b)=>b.s-a.s);
+  const top=r.slice(0,3),order=[top[1],top[0],top[2]].filter(Boolean),hs={0:300,1:220,2:160},mx=r[0].s||1;
+  $('podium').innerHTML=order.map(o=>{const place=r.indexOf(o);return `<div class="pod" style="--pc:${COLORS[o.i]}"><div class="n">${esc(name(o.i))}</div><div class="p">${o.s} pts</div><div class="col" style="height:${hs[place]}px">${place+1}</div></div>`}).join('');
+  $('rest').innerHTML=r.slice(3).map((o,k)=>`<div><span>${k+4}. ${esc(name(o.i))}</span><span>${o.s}</span></div>`).join('');
+}
+function renderSetup(){$('podCount').innerHTML=[2,3,4,5,6,7,8].map(n=>`<button class="${n===S.n?'on':''}" data-n="${n}">${n}</button>`).join('')}
+$('podCount').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;S.n=+b.dataset.n;save();render()});
+let armed=false;
+$('resetAll').onclick=()=>{if(!armed){armed=true;$('resetMsg').textContent='Click again to erase all scores.';setTimeout(()=>{armed=false;$('resetMsg').textContent=''},3000);return}
+  armed=false;S=fresh(S.n);$('resetMsg').textContent='New game ready.';save();render()};
+function show(v){S.view=v;save();render()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-v],[data-go]');if(b)show(b.dataset.v||b.dataset.go)});
+function render(){
+  document.querySelectorAll('.view').forEach(x=>x.hidden=x.id!=='v-'+S.view);
+  document.querySelectorAll('.nb').forEach(b=>b.classList.toggle('on',b.dataset.v===S.view));
+  renderSetup();renderBoard();renderPerfil();renderCorreo();renderFinal();renderScores();
+}
+/* timer */
+let left=0,end=0,run=false,iv=null,ac=null;
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function tick(){if(run){left=Math.max(0,Math.ceil((end-Date.now())/1000));if(left===0){run=false;clearInterval(iv);beep()}}
+  $('tm').textContent=fmt(left);$('tm').classList.toggle('end',left===0&&end>0);$('tmGo').textContent=run?'❚❚':'▶'}
+function setT(m){left=m*60;startT()}
+function startT(){if(left<=0)return;end=Date.now()+left*1000;run=true;clearInterval(iv);iv=setInterval(tick,250);tick()}
+function beep(){try{ac=ac||new AudioContext();[0,.35,.7].forEach(d=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.25,ac.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d+.3);o.start(ac.currentTime+d);o.stop(ac.currentTime+d+.3)})}catch(e){}}
+document.querySelectorAll('.timer [data-m]').forEach(b=>b.onclick=()=>{try{ac=ac||new AudioContext()}catch(e){}setT(+b.dataset.m)});
+$('tmGo').onclick=()=>{if(run){run=false;clearInterval(iv);tick()}else startT()};
+$('tmReset').onclick=()=>{run=false;clearInterval(iv);left=0;end=0;tick()};
+$('startP').onclick=()=>{try{ac=ac||new AudioContext()}catch(e){}setT(5)};
+$('startC').onclick=()=>{try{ac=ac||new AudioContext()}catch(e){}setT(12)};
+function start(d){S=(d&&d.n)?d:(load()||fresh());if(!S.deal)S.deal=shuffle([...PEOPLE.keys()]);render();tick()}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+
+</body></html>
